@@ -1,9 +1,9 @@
 import MaterialIcons from '@expo/vector-icons/MaterialIcons';
 import { StyleSheet, Text, View } from 'react-native';
 
-import { palette } from '../theme';
-import { Message } from '../types';
-import { nowTime } from '../utils';
+import { palette } from '@/features/theme';
+import { Message } from '@/features/types';
+import { nowTime } from '@/features/utils';
 
 export function MessageBubble({ message }: { message: Message }) {
   const isUser = message.role === 'user';

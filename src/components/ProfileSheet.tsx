@@ -2,7 +2,7 @@ import MaterialIcons from '@expo/vector-icons/MaterialIcons';
 import { useEffect, useState } from 'react';
 import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { palette } from '../theme';
+import { palette } from '@/features/theme';
 import { Input, PrimaryButton } from './FormControls';
 
 export function ProfileSheet({

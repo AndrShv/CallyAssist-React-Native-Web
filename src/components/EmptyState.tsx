@@ -1,7 +1,7 @@
 import MaterialIcons from '@expo/vector-icons/MaterialIcons';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { palette } from '../theme';
+import { palette } from '@/features/theme';
 
 export function EmptyState({ onNewChat }: { onNewChat: () => void }) {
   return (

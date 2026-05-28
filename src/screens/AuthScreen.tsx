@@ -3,10 +3,10 @@ import * as Haptics from 'expo-haptics';
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { AuthFrame } from '../components/AuthFrame';
-import { CallyAvatar } from '../components/CallyAvatar';
-import { Input, Notice, PrimaryButton } from '../components/FormControls';
-import { palette } from '../theme';
+import { AuthFrame } from '@/components/AuthFrame';
+import { CallyAvatar } from '@/components/CallyAvatar';
+import { Input, Notice, PrimaryButton } from '@/components/FormControls';
+import { palette } from '@/features/theme';
 
 export function AuthScreen({
   onLogin,

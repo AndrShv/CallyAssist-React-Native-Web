@@ -1,11 +1,11 @@
 import MaterialIcons from '@expo/vector-icons/MaterialIcons';
 import { FlatList, Pressable, SafeAreaView, StyleSheet, Text, View } from 'react-native';
 
-import { CircleButton } from '../components/FormControls';
-import { ScreenHeader } from '../components/ScreenHeader';
-import { palette } from '../theme';
-import { Chat } from '../types';
-import { nowTime } from '../utils';
+import { CircleButton } from '@/components/FormControls';
+import { ScreenHeader } from '@/components/ScreenHeader';
+import { palette } from '@/features/theme';
+import { Chat } from '@/features/types';
+import { nowTime } from '@/features/utils';
 
 export function ChatsScreen({
   chats,

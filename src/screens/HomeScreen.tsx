@@ -11,11 +11,11 @@ import {
   View,
 } from 'react-native';
 
-import { EmptyState } from '../components/EmptyState';
-import { MessageBubble, TypingBubble } from '../components/MessageBubble';
-import { ScreenHeader, UserAvatar } from '../components/ScreenHeader';
-import { palette, softShadow } from '../theme';
-import { Chat, Message } from '../types';
+import { EmptyState } from '@/components/EmptyState';
+import { MessageBubble, TypingBubble } from '@/components/MessageBubble';
+import { ScreenHeader, UserAvatar } from '@/components/ScreenHeader';
+import { palette, softShadow } from '@/features/theme';
+import { Chat, Message } from '@/features/types';
 
 export function HomeScreen({
   userName,
