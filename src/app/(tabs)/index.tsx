@@ -1,98 +1,190 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import * as Haptics from 'expo-haptics';
+import { StatusBar } from 'expo-status-bar';
+import { useState } from 'react';
+import { StyleSheet, View } from 'react-native';
 
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
+import { GeminiBackdrop } from '@/features/cally/components/GeminiBackdrop';
+import { ProfileSheet } from '@/features/cally/components/ProfileSheet';
+import { assistantReplies, initialChats, initialMessages } from '@/features/cally/mock-data';
+import { AuthScreen } from '@/features/cally/screens/AuthScreen';
+import { ChatsScreen } from '@/features/cally/screens/ChatsScreen';
+import { ForgotScreen } from '@/features/cally/screens/ForgotScreen';
+import { HomeScreen } from '@/features/cally/screens/HomeScreen';
+import { RegisterScreen } from '@/features/cally/screens/RegisterScreen';
+import { ResetScreen } from '@/features/cally/screens/ResetScreen';
+import { palette } from '@/features/cally/theme';
+import { AppMode, Chat, Message } from '@/features/cally/types';
+import { makeId } from '@/features/cally/utils';
 
-export default function HomeScreen() {
+export default function CallyApp() {
+  const [mode, setMode] = useState<AppMode>('login');
+  const [userName, setUserName] = useState('Андрей');
+  const [emailForReset, setEmailForReset] = useState('');
+  const [chats, setChats] = useState<Chat[]>(initialChats);
+  const [messages, setMessages] = useState<Message[]>(initialMessages);
+  const [activeChatId, setActiveChatId] = useState(initialChats[0].id);
+  const [isSending, setIsSending] = useState(false);
+  const [profileOpen, setProfileOpen] = useState(false);
+
+  const activeChat = chats.find((chat) => chat.id === activeChatId) ?? chats[0];
+  const chatMessages = messages.filter((message) => message.chatId === activeChat?.id);
+
+  function signIn(name = 'Андрей') {
+    Haptics.selectionAsync();
+    setUserName(name.trim() || 'Андрей');
+    setMode('home');
+  }
+
+  function createChat(title?: string) {
+    const chatTitle = title?.trim() || `Новый чат ${chats.length + 1}`;
+    const chat: Chat = {
+      id: makeId('chat'),
+      title: chatTitle,
+      status: 'ACTIVE',
+      updatedAt: new Date().toISOString(),
+    };
+
+    setChats((current) => [chat, ...current]);
+    setActiveChatId(chat.id);
+    setMode('home');
+    return chat.id;
+  }
+
+  function deleteChat(chatId: string) {
+    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+    setChats((current) => {
+      const next = current.filter((chat) => chat.id !== chatId);
+      if (activeChatId === chatId) {
+        setActiveChatId(next[0]?.id ?? '');
+      }
+      return next;
+    });
+    setMessages((current) => current.filter((message) => message.chatId !== chatId));
+  }
+
+  function sendMessage(text: string) {
+    const trimmed = text.trim();
+    if (!trimmed || isSending) return;
+
+    const chatId = activeChat?.id ?? createChat('Новый чат');
+    const createdAt = new Date().toISOString();
+
+    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+    setIsSending(true);
+    setMessages((current) => [
+      ...current,
+      { id: makeId('msg'), chatId, role: 'user', text: trimmed, createdAt },
+    ]);
+    setChats((current) =>
+      current.map((chat) => (chat.id === chatId ? { ...chat, updatedAt: createdAt } : chat))
+    );
+
+    setTimeout(() => {
+      const reply = assistantReplies[Math.floor(Math.random() * assistantReplies.length)];
+      setMessages((current) => [
+        ...current,
+        {
+          id: makeId('msg'),
+          chatId,
+          role: 'assistant',
+          text: reply,
+          createdAt: new Date().toISOString(),
+        },
+      ]);
+      setIsSending(false);
+    }, 850);
+  }
+
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
-
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+    <View style={styles.root}>
+      <StatusBar style="dark" />
+      <GeminiBackdrop />
+      {renderScreen()}
+      <ProfileSheet
+        visible={profileOpen}
+        userName={userName}
+        onChangeName={setUserName}
+        onClose={() => setProfileOpen(false)}
+        onLogout={() => {
+          setProfileOpen(false);
+          setMode('login');
+        }}
+      />
+    </View>
   );
+
+  function renderScreen() {
+    if (mode === 'login') {
+      return (
+        <AuthScreen
+          onLogin={signIn}
+          onRegister={() => setMode('register')}
+          onForgot={() => setMode('forgot')}
+        />
+      );
+    }
+
+    if (mode === 'register') {
+      return <RegisterScreen onBack={() => setMode('login')} onDone={(name) => signIn(name)} />;
+    }
+
+    if (mode === 'forgot') {
+      return (
+        <ForgotScreen
+          onBack={() => setMode('login')}
+          onCodeSent={(email) => {
+            setEmailForReset(email);
+            setMode('reset');
+          }}
+        />
+      );
+    }
+
+    if (mode === 'reset') {
+      return (
+        <ResetScreen
+          email={emailForReset}
+          onBack={() => setMode('forgot')}
+          onDone={() => setMode('login')}
+        />
+      );
+    }
+
+    if (mode === 'chats') {
+      return (
+        <ChatsScreen
+          chats={chats}
+          userName={userName}
+          onBack={() => setMode('home')}
+          onCreate={createChat}
+          onOpen={(chatId) => {
+            setActiveChatId(chatId);
+            setMode('home');
+          }}
+          onDelete={deleteChat}
+          onLogout={() => setMode('login')}
+        />
+      );
+    }
+
+    return (
+      <HomeScreen
+        userName={userName}
+        activeChat={activeChat}
+        messages={chatMessages}
+        isSending={isSending}
+        onSend={sendMessage}
+        onChats={() => setMode('chats')}
+        onNewChat={() => createChat()}
+        onOpenProfile={() => setProfileOpen(true)}
+      />
+    );
+  }
 }
 
 const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-  },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
-  },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
+  root: {
+    flex: 1,
+    backgroundColor: palette.bg,
   },
 });

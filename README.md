@@ -1,50 +1,74 @@
-# Welcome to your Expo app 👋
+# Cally Mobile 👋
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Cally Mobile is a universal application built with [Expo](https://expo.dev) and React Native.
 
-## Get started
+## 🚀 Overview
 
-1. Install dependencies
+This project is a mobile application featuring the "Cally" feature set, including authentication, chat screens, and a profile management system. It is built using the latest Expo SDK 54, leveraging Expo Router for file-based navigation and React 19.
+
+## 📋 Requirements
+
+- [Node.js](https://nodejs.org/) (LTS recommended)
+- [npm](https://www.npmjs.com/) (included with Node.js)
+- [Expo CLI](https://docs.expo.dev/more/expo-cli/) (`npx expo`)
+- [iOS Simulator](https://docs.expo.dev/workflow/ios-simulator/) (macOS only) or [Android Emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
+
+## 🛠️ Setup & Run
+
+1. **Install dependencies**
 
    ```bash
    npm install
    ```
 
-2. Start the app
+2. **Start the development server**
 
    ```bash
-   npx expo start
+   npm run start
    ```
 
-In the output, you'll find options to open the app in a
+3. **Open the app**
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+   In the terminal output, you'll find options to open the app:
+   - Press `i` to open in the iOS simulator.
+   - Press `a` to open in the Android emulator.
+   - Press `w` to open in the web browser.
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+## 📜 Scripts
 
-## Get a fresh project
+| Script | Description |
+| :--- | :--- |
+| `npm run start` | Start the Expo development server. |
+| `npm run ios` | Start the app in the iOS simulator. |
+| `npm run android` | Start the app in the Android emulator. |
+| `npm run web` | Start the app in the web browser. |
+| `npm run lint` | Run ESLint to check for code quality issues. |
+| `npm run reset-project` | Reset the project to a blank state (moves current app to `app-example`). |
 
-When you're ready, run:
+## 🏗️ Project Structure
 
-```bash
-npm run reset-project
-```
+The project follows a modular structure with the main source code located in the `src/` directory.
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+- `src/app/`: [Expo Router](https://docs.expo.dev/router/introduction) file-based routing.
+- `src/components/`: Shared UI components.
+- `src/features/cally/`: Core functionality for the Cally feature (Auth, Chats, Profile).
+- `src/hooks/`: Custom React hooks.
+- `src/constants/`: Application constants and theme definitions.
+- `assets/`: Images, fonts, and other static assets.
 
-## Learn more
+## 🔐 Environment Variables
 
-To learn more about developing your project with Expo, look at the following resources:
+- TODO: Define required environment variables (e.g., API URLs, keys).
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## 🧪 Tests
 
-## Join the community
+- TODO: Add testing framework and write unit/integration tests.
 
-Join our community of developers creating universal apps.
+## 📄 License
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+- TODO: Add license information (e.g., MIT, Apache 2.0).
+
+## 🏗 CODEX USAGE 
+https://chatgpt.com/codex/cloud/settings/analytics?utm_source=chatgpt.com#usage использование codex в %
+
+Built with [Expo](https://docs.expo.dev) 🚀
