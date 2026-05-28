@@ -11,17 +11,19 @@ import {
   View,
 } from 'react-native';
 
-import { EmptyState } from '../components/EmptyState';
-import { MessageBubble, TypingBubble } from '../components/MessageBubble';
-import { ScreenHeader, UserAvatar } from '../components/ScreenHeader';
-import { palette, softShadow } from '../theme';
-import { Chat, Message } from '../types';
+import { EmptyState } from '@/components/EmptyState';
+import { Notice } from '@/components/FormControls';
+import { MessageBubble, TypingBubble } from '@/components/MessageBubble';
+import { ScreenHeader, UserAvatar } from '@/components/ScreenHeader';
+import { palette, softShadow } from '@/features/theme';
+import { Chat, Message } from '@/features/types';
 
 export function HomeScreen({
   userName,
   activeChat,
   messages,
   isSending,
+  apiError,
   onSend,
   onChats,
   onNewChat,
@@ -31,6 +33,7 @@ export function HomeScreen({
   activeChat?: Chat;
   messages: Message[];
   isSending: boolean;
+  apiError?: string;
   onSend: (text: string) => void;
   onChats: () => void;
   onNewChat: () => void;
@@ -73,6 +76,7 @@ export function HomeScreen({
         />
 
         <View style={styles.composerWrap}>
+          {!!apiError && <Notice tone="error" text={apiError} />}
           <View style={styles.composer}>
             <TextInput
               value={text}
@@ -115,6 +119,7 @@ const styles = StyleSheet.create({
   },
   composerWrap: {
     paddingBottom: 14,
+    gap: 10,
   },
   composer: {
     minHeight: 56,

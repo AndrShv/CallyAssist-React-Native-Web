@@ -1,7 +1,7 @@
 import MaterialIcons from '@expo/vector-icons/MaterialIcons';
 import { StyleSheet, Text, View } from 'react-native';
 
-import { palette, softShadow } from '../theme';
+import { palette, softShadow } from '@/features/theme';
 
 export function CallyAvatar({ size = 82, showName = false }: { size?: number; showName?: boolean }) {
   return (

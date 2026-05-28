@@ -3,19 +3,23 @@ import * as Haptics from 'expo-haptics';
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { AuthFrame } from '../components/AuthFrame';
-import { CallyAvatar } from '../components/CallyAvatar';
-import { Input, Notice, PrimaryButton } from '../components/FormControls';
-import { palette } from '../theme';
+import { AuthFrame } from '@/components/AuthFrame';
+import { CallyAvatar } from '@/components/CallyAvatar';
+import { Input, Notice, PrimaryButton } from '@/components/FormControls';
+import { palette } from '@/features/theme';
 
 export function AuthScreen({
   onLogin,
   onRegister,
   onForgot,
+  isLoading,
+  apiError,
 }: {
-  onLogin: (name?: string) => void;
+  onLogin: (email: string, password: string) => void;
   onRegister: () => void;
   onForgot: () => void;
+  isLoading?: boolean;
+  apiError?: string;
 }) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -27,7 +31,7 @@ export function AuthScreen({
       return;
     }
     setError('');
-    onLogin(email.split('@')[0] || 'Андрей');
+    onLogin(email.trim(), password);
   }
 
   return (
@@ -41,7 +45,7 @@ export function AuthScreen({
         style={({ pressed }) => [styles.googleButton, pressed && styles.pressed]}
         onPress={() => {
           Haptics.selectionAsync();
-          onLogin('Google User');
+          setError('Google OAuth нужно открыть через backend redirect /oauth2/authorization/google');
         }}>
         <MaterialIcons name="auto-awesome" size={18} color={palette.blue} />
         <Text style={styles.googleButtonText}>Войти через Google</Text>
@@ -55,9 +59,10 @@ export function AuthScreen({
 
       <Input value={email} onChangeText={setEmail} placeholder="Email" icon="mail-outline" keyboardType="email-address" />
       <Input value={password} onChangeText={setPassword} placeholder="Пароль" icon="lock-outline" secureTextEntry />
-      <PrimaryButton label="Войти" onPress={submit} />
+      <PrimaryButton label={isLoading ? 'Входим...' : 'Войти'} onPress={submit} disabled={isLoading} />
 
       {!!error && <Notice tone="error" text={error} />}
+      {!!apiError && <Notice tone="error" text={apiError} />}
 
       <Pressable onPress={onForgot} hitSlop={10}>
         <Text style={styles.linkText}>Забыл пароль?</Text>

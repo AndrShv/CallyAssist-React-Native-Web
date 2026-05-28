@@ -1,6 +1,6 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { palette } from '../theme';
+import { palette } from '@/features/theme';
 import { CircleButton } from './FormControls';
 
 export function ScreenHeader({
