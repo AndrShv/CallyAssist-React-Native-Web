@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { StyleSheet, Text } from 'react-native';
 
-import { AuthFrame } from '../components/AuthFrame';
-import { CircleButton, Input, Notice, PrimaryButton } from '../components/FormControls';
-import { palette } from '../theme';
+import { AuthFrame } from '@/components/AuthFrame';
+import { CircleButton, Input, Notice, PrimaryButton } from '@/components/FormControls';
+import { palette } from '@/features/theme';
 
 export function RegisterScreen({
   onBack,

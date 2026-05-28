@@ -3,18 +3,18 @@ import { StatusBar } from 'expo-status-bar';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { GeminiBackdrop } from '@/features/cally/components/GeminiBackdrop';
-import { ProfileSheet } from '@/features/cally/components/ProfileSheet';
-import { assistantReplies, initialChats, initialMessages } from '@/features/cally/mock-data';
-import { AuthScreen } from '@/features/cally/screens/AuthScreen';
-import { ChatsScreen } from '@/features/cally/screens/ChatsScreen';
-import { ForgotScreen } from '@/features/cally/screens/ForgotScreen';
-import { HomeScreen } from '@/features/cally/screens/HomeScreen';
-import { RegisterScreen } from '@/features/cally/screens/RegisterScreen';
-import { ResetScreen } from '@/features/cally/screens/ResetScreen';
-import { palette } from '@/features/cally/theme';
-import { AppMode, Chat, Message } from '@/features/cally/types';
-import { makeId } from '@/features/cally/utils';
+import { GeminiBackdrop } from '@/components/GeminiBackdrop';
+import { ProfileSheet } from '@/components/ProfileSheet';
+import { assistantReplies, initialChats, initialMessages } from '@/features/mock-data';
+import { AuthScreen } from '@/screens/AuthScreen';
+import { ChatsScreen } from '@/screens/ChatsScreen';
+import { ForgotScreen } from '@/screens/ForgotScreen';
+import { HomeScreen } from '@/screens/HomeScreen';
+import { RegisterScreen } from '@/screens/RegisterScreen';
+import { ResetScreen } from '@/screens/ResetScreen';
+import { palette } from '@/features/theme';
+import { AppMode, Chat, Message } from '@/features/types';
+import { makeId } from '@/features/utils';
 
 export default function CallyApp() {
   const [mode, setMode] = useState<AppMode>('login');
