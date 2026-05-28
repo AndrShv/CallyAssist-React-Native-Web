@@ -72,3 +72,10 @@ The project follows a modular structure with the main source code located in the
 https://chatgpt.com/codex/cloud/settings/analytics?utm_source=chatgpt.com#usage использование codex в %
 
 Built with [Expo](https://docs.expo.dev) 🚀
+
+
+## Что б пробросить запуск через телефон:
+kubectl port-forward service/auth-service 8081:8081 --address 0.0.0.0
+kubectl port-forward service/chat-service 8082:8082 --address 0.0.0.0
+kubectl port-forward service/calendar-service 8083:8083 --address 0.0.0.0
+kubectl port-forward service/ai-service 8084:8084 --address 0.0.0.0
